@@ -1,0 +1,51 @@
+
+<div class="calendar">
+  <div class="current-calendars">
+    <div id="calendar-1">
+      <div class="month">
+        {{ startingMonth | date: 'MMMM'}}, {{ startingMonth | date: "yyyy"}}
+      </div>
+      <div class="day-grid">
+        @for (day of days_of_the_week; track day){
+          <div>
+            {{day}}
+          </div>
+        }
+      </div>
+      <div class="calendar-grid">
+       @for(day of startingMonthDays; track day;){
+        <div 
+         class="calendar-day {{todayMonth}}  {{today.getFullYear()}}"
+         [ngClass]="{'available':day.value != null, 
+                    'unavailable': day.value != null && day.value.getDate() < strikethroughChecker.getDate(),
+                    'clicked': ((startDate.getTime() == day.value?.getTime()) && (isClicked == true))}"
+         (click)="onStartDayClick($event)">
+
+          {{day.value| date:"d"}}
+        </div>
+       }
+      </div>
+    </div>
+
+    <div id="calendar-2">
+      <div class="month">
+        {{ endingMonth | date: 'MMMM'}}, {{ endingMonth | date: "yyyy"}}
+      </div>
+      <div class="day-grid">
+        <div *ngFor="let day of days_of_the_week">
+          {{day}}
+        </div>
+      </div>
+      <div class="calendar-grid">
+      @for(day of endingMonthDays; track day;){
+          <div class="calendar-day {{nextMonth}}  {{nextMonthStartingDay.getFullYear()}}"
+          [ngClass]="{'available':day.value != null, 'clicked': startDate.getTime() == day.value?.getTime()}" 
+          (click)="onStartDayClick($event)">
+            {{day.value| date:"d"}}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
